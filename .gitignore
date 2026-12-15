@@ -1,6 +1,0 @@
-
-# Ignore compiled Java files
-*.class
-
-# Ignore Eclipse generated files
-bin/
