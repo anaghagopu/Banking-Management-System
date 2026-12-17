@@ -5,7 +5,7 @@ public class BankSearch {
 	void searchAccount(BankOperations operations, int accountNumber) {
 		BankAccount account = operations.findAccount(accountNumber);
 		if (account == null) {
-			System.out.println("Account not Found");
+			System.out.println("\nAccount not Found\n");
 		} else {
 			account.displayAccountDetails();
 		}
@@ -20,7 +20,7 @@ public class BankSearch {
 			}
 		}
 		if (!found) {
-			System.out.println("Account not found");
+			System.out.println("\nAccount not found\n");
 		}
 	}
 
@@ -33,7 +33,7 @@ public class BankSearch {
 			}
 		}
 		if (!found) {
-			System.out.println("Account not found");
+			System.out.println("\nAccount not found\n");
 		}
 	}
 }

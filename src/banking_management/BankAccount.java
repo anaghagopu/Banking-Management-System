@@ -19,7 +19,7 @@ public class BankAccount {
 	}
 
 	void displayAccountDetails() {
-		System.out.println("Account number : " + accountNumber);
+		System.out.println("\nAccount number : " + accountNumber);
 		System.out.println("Customer name  : " + customerName);
 		System.out.println("Phone number   : " + phoneNumber);
 		System.out.println("Account type   : " + accountType);

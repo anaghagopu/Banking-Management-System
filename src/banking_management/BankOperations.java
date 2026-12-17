@@ -34,7 +34,7 @@ public class BankOperations {
 	void displayAllAccounts() {
 
 		if (accountCount == 0) {
-			System.out.println("No accounts found");
+			System.out.println("\nNo accounts found\n");
 			return;
 		}
 
@@ -49,7 +49,7 @@ public class BankOperations {
 		}
 
 		if (count == 0) {
-			System.out.println("No active accounts found");
+			System.out.println("\nNo active accounts found\n");
 		}
 	}
 
@@ -57,17 +57,17 @@ public class BankOperations {
 			double initialBalance) {
 
 		if (accountCount >= accounts.length) {
-			System.out.println("Account storage is full");
+			System.out.println("\nAccount storage is full\n");
 		} else if (findAccount(accountNumber) != null) {
-			System.out.println("Account number already exists");
+			System.out.println("Account number already exists\n");
 		} else if (customerName == null || customerName.trim().isEmpty()) {
-			System.out.println("Invalid customer name");
+			System.out.println("\nInvalid customer name\n");
 		} else if (phoneNumber <= 0) {
-			System.out.println("Invalid phone number");
+			System.out.println("\nInvalid phone number\n");
 		} else if (initialBalance < 0) {
-			System.out.println("Initial balance cannot be negative");
+			System.out.println("\nInitial balance cannot be negative\n");
 		} else if (accountType == null || accountType.trim().isEmpty()) {
-			System.out.println("Invalid account type");
+			System.out.println("\nInvalid account type\n");
 		} else {
 			BankAccount account = new BankAccount(accountNumber, customerName, phoneNumber, accountType, initialBalance,
 					true);
@@ -75,7 +75,7 @@ public class BankOperations {
 			accounts[accountCount] = account;
 			accountCount++;
 
-			System.out.println("Account created successfully!");
+			System.out.println("\nAccount created successfully!\n");
 		}
 	}
 
@@ -84,14 +84,14 @@ public class BankOperations {
 		BankAccount account = findAccount(accountNumber);
 
 		if (account == null) {
-			System.out.println("Account not found");
+			System.out.println("\nAccount not found\n");
 		} else if (!account.isActive) {
-			System.out.println("Account is closed");
+			System.out.println("\nAccount is closed\n");
 		} else if (money <= 0) {
-			System.out.println("Invalid deposit amount");
+			System.out.println("\nInvalid deposit amount\n");
 		} else {
 			account.balance += money;
-			System.out.println("Transaction completed successfully");
+			System.out.println("\nTransaction completed successfully!\n");
 		}
 	}
 
@@ -100,16 +100,16 @@ public class BankOperations {
 		BankAccount account = findAccount(accountNumber);
 
 		if (account == null) {
-			System.out.println("Account not found");
+			System.out.println("\nAccount not found\n");
 		} else if (!account.isActive) {
-			System.out.println("Account is closed");
+			System.out.println("\nAccount is closed\n");
 		} else if (money <= 0) {
-			System.out.println("Invalid withdrawal amount");
+			System.out.println("\nInvalid withdrawal amount\n");
 		} else if (money > account.balance) {
-			System.out.println("Insufficient balance");
+			System.out.println("\nInsufficient balance\n");
 		} else {
 			account.balance -= money;
-			System.out.println("Transaction completed successfully");
+			System.out.println("\nTransaction completed successfully!\n");
 		}
 	}
 
@@ -118,13 +118,13 @@ public class BankOperations {
 		BankAccount account = findAccount(accountNumber);
 
 		if (account == null) {
-			System.out.println("Account not found");
+			System.out.println("\nAccount not found\n");
 		} else if (!account.isActive) {
-			System.out.println("Account is closed");
+			System.out.println("\nAccount is closed\n");
 		} else {
-			System.out.println("Account number : " + account.accountNumber);
+			System.out.println("\nAccount number : " + account.accountNumber);
 			System.out.println("Customer name  : " + account.customerName);
-			System.out.println("Balance        : " + account.balance);
+			System.out.println("Balance        : " + account.balance + "\n");
 		}
 	}
 
@@ -133,14 +133,14 @@ public class BankOperations {
 		BankAccount account = findAccount(accountNumber);
 
 		if (account == null) {
-			System.out.println("Account not found");
+			System.out.println("\nAccount not found\n");
 		} else if (!account.isActive) {
-			System.out.println("Account is closed");
+			System.out.println("\nAccount is closed\n");
 		} else if (customerName == null || customerName.trim().isEmpty()) {
-			System.out.println("Invalid customer name");
+			System.out.println("\nInvalid customer name\n");
 		} else {
 			account.customerName = customerName;
-			System.out.println("Customer name updated successfully");
+			System.out.println("\nCustomer name updated successfully!\n");
 		}
 	}
 
@@ -149,14 +149,14 @@ public class BankOperations {
 		BankAccount account = findAccount(accountNumber);
 
 		if (account == null) {
-			System.out.println("Account not found");
+			System.out.println("\nAccount not found\n");
 		} else if (!account.isActive) {
-			System.out.println("Account is closed");
+			System.out.println("\nAccount is closed\n");
 		} else if (phoneNumber <= 0) {
-			System.out.println("Invalid phone number");
+			System.out.println("\nInvalid phone number\n");
 		} else {
 			account.phoneNumber = phoneNumber;
-			System.out.println("Phone number updated successfully");
+			System.out.println("\nPhone number updated successfully!\n");
 		}
 	}
 
@@ -165,29 +165,29 @@ public class BankOperations {
 		BankAccount account = findAccount(accountNumber);
 
 		if (account == null) {
-			System.out.println("Account not found");
+			System.out.println("\nAccount not found\n");
 		} else if (!account.isActive) {
-			System.out.println("Account is closed");
+			System.out.println("\nAccount is closed\n");
 		} else if (customerName == null || customerName.trim().isEmpty() || phoneNumber <= 0) {
-			System.out.println("Invalid customer details");
+			System.out.println("\nInvalid customer details\n");
 		} else {
 			account.customerName = customerName;
 			account.phoneNumber = phoneNumber;
-			System.out.println("Customer details updated successfully");
+			System.out.println("\nCustomer details updated successfully!\n");
 		}
 	}
 
-	void closeAccount(int accountNumber) {
+	void deactiavteAccount(int accountNumber) {
 
 		BankAccount account = findAccount(accountNumber);
 
 		if (account == null) {
-			System.out.println("Account not found");
+			System.out.println("\nAccount not found\n");
 		} else if (!account.isActive) {
-			System.out.println("Account is already closed");
+			System.out.println("\nAccount is already deactivated\n");
 		} else {
 			account.isActive = false;
-			System.out.println("Account closed successfully");
+			System.out.println("\nAccount deactivated successfully!\n");
 		}
 	}
 
@@ -196,12 +196,12 @@ public class BankOperations {
 		BankAccount account = findAccount(accountNumber);
 
 		if (account == null) {
-			System.out.println("Account not found");
+			System.out.println("\nAccount not found\n");
 		} else if (account.isActive) {
-			System.out.println("Account is already active");
+			System.out.println("\nAccount is already active\n");
 		} else {
 			account.isActive = true;
-			System.out.println("Account activated successfully");
+			System.out.println("\nAccount activated successfully!\n");
 		}
 	}
 
@@ -210,7 +210,7 @@ public class BankOperations {
 		BankAccount account = findAccount(accountNumber);
 
 		if (account == null) {
-			System.out.println("Account not found");
+			System.out.println("\nAccount not found\n");
 		} else {
 
 			int index = -1;
@@ -229,7 +229,7 @@ public class BankOperations {
 			accounts[accountCount - 1] = null;
 			accountCount--;
 
-			System.out.println("Account deleted successfully");
+			System.out.println("\nAccount deleted successfully!\n");
 		}
 	}
 }
